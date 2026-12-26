@@ -21,7 +21,7 @@ int Menu(int &choice) {
   return choice;
 }
 
-void AddingTasks(string Tasks[], int &Max_TasksSize,int &TotalTasks ) {
+void AddingTasks(string Tasks[], int &Max_TasksSize, int &TotalTasks) {
 
   while (TotalTasks < Max_TasksSize) {
 
@@ -53,19 +53,26 @@ void Marking_CompletedTasks(string Tasks[], int &TotalTasks) {
 
       if (Mark_Complete < 1 || Mark_Complete > TotalTasks) {
       } else {
-        Tasks[Mark_Complete].insert(0, "(Completed) => ");
+        Tasks[Mark_Complete - 1].insert(0, "(Completed) => ");
       }
     }
+  }
+}
+
+void DisplayTasks(string Tasks[], int &TotalTasks) {
+
+  for (int i = 0; i < TotalTasks; i++) {
+    cout << i + 1 << ". " << Tasks[i] << endl;
   }
 }
 
 int main() {
 
   // ToDoList
-  int choice = 1;
-
   int Max_TasksSize = 101;
   string Tasks[Max_TasksSize];
+
+  int choice = 1;
 
   int TotalTasks = 0;
 
@@ -92,17 +99,26 @@ int main() {
       break;
 
     case 3:
-      // Display list
-      cout << "\n<----Tasks------>" << endl;
 
-      for (int i = 0; i < TotalTasks; i++) {
-        cout << i + 1 << ". " << Tasks[i] << endl;
+      // Display list
+      if (TotalTasks == 0) {
+
+        cout << "Write something First ⬇" << endl;
+        AddingTasks(Tasks, Max_TasksSize, TotalTasks);
+
+      } else {
+        cout << "\n<----Tasks------>" << endl;
+        DisplayTasks(Tasks, TotalTasks);
       }
 
       break;
 
     case 4:
 
+      break;
+
+    case 5:
+      cout << "\nExiting....." << endl;
       break;
     }
   }
