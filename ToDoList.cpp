@@ -21,6 +21,21 @@ int Menu(int &choice) {
   return choice;
 }
 
+void AddingTasks(string Tasks[], int &Max_TasksSize,int &TotalTasks ) {
+
+  while (TotalTasks < Max_TasksSize) {
+
+    cout << "Enter Task " << TotalTasks + 1 << " : ";
+    getline(cin, Tasks[TotalTasks]);
+
+    if (Tasks[TotalTasks] == "!EXIT") {
+      Tasks[TotalTasks] = " ";
+      break;
+    }
+    TotalTasks++;
+  }
+}
+
 void Marking_CompletedTasks(string Tasks[], int &TotalTasks) {
 
   if (TotalTasks == 0) {
@@ -37,8 +52,8 @@ void Marking_CompletedTasks(string Tasks[], int &TotalTasks) {
       cin.ignore();
 
       if (Mark_Complete < 1 || Mark_Complete > TotalTasks) {
-      }else{
-           Tasks[Mark_Complete].insert(0, "(Completed) => ");
+      } else {
+        Tasks[Mark_Complete].insert(0, "(Completed) => ");
       }
     }
   }
@@ -64,17 +79,7 @@ int main() {
       // Input Tasks
       cout << "\n<-----Adding Tasks------>" << endl;
 
-      while (TotalTasks < Max_TasksSize) {
-
-        cout << "Enter Task " << TotalTasks + 1 << " : ";
-        getline(cin, Tasks[TotalTasks]);
-
-        if (Tasks[TotalTasks] == "!EXIT") {
-          Tasks[TotalTasks] = " ";
-          break;
-        }
-        TotalTasks++;
-      }
+      AddingTasks(Tasks, Max_TasksSize, TotalTasks);
 
       break;
 
@@ -93,6 +98,10 @@ int main() {
       for (int i = 0; i < TotalTasks; i++) {
         cout << i + 1 << ". " << Tasks[i] << endl;
       }
+
+      break;
+
+    case 4:
 
       break;
     }
