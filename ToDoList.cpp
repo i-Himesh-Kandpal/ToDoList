@@ -8,7 +8,7 @@ int Menu(int &choice) {
   cout << "\n\t<-----Menu----->" << endl;
 
   cout << "1. " << "Add Tasks\n";
-  cout << "2. " << "Mark Task Completed\n";
+  cout << "2. " << "Mark Completed Tasks\n";
   cout << "3. " << "Display Tasks\n";
   cout << "4. " << "Delete Tasks\n";
   cout << "5. " << "EXIT\n";
@@ -21,13 +21,37 @@ int Menu(int &choice) {
   return choice;
 }
 
+void Marking_CompletedTasks(string Tasks[], int &TotalTasks) {
+
+  if (TotalTasks == 0) {
+    cout << "Write Something First ! buddy" << endl;
+  } else {
+
+    int Mark_Complete = 1;
+    int CompletedTasks;
+
+    while (Mark_Complete != 0) {
+      cout << "Enter Which Tasks are Completed : ";
+      cin >> Mark_Complete;
+
+      cin.ignore();
+
+      if (Mark_Complete < 1 || Mark_Complete > TotalTasks) {
+      }else{
+           Tasks[Mark_Complete].insert(0, "(Completed) => ");
+      }
+    }
+  }
+}
 
 int main() {
 
   // ToDoList
   int choice = 1;
+
   int Max_TasksSize = 101;
   string Tasks[Max_TasksSize];
+
   int TotalTasks = 0;
 
   while (choice > 0 && choice < 5) {
@@ -55,10 +79,12 @@ int main() {
       break;
 
     case 2:
-        //Mark Completed Tasks
-        cout<<"\n\t<-----Marking Completed Tasks----->"<<endl;
+      //  Mark_Complete Completed Tasks
+      cout << "\n\t<-----Marking Completed Tasks----->" << endl;
 
+      Marking_CompletedTasks(Tasks, TotalTasks);
 
+      break;
 
     case 3:
       // Display list
