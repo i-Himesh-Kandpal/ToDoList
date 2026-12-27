@@ -82,6 +82,10 @@ void DisplayTasks(string Tasks[], int &TotalTasks) {
   }
 }
 
+void DeleteTasks(){
+
+}
+
 int main() {
 
   // ToDoList
@@ -100,7 +104,7 @@ int main() {
 
     case 1:
       // Input Tasks
-      cout << "\n<-----Adding Tasks------>" << endl;
+      cout << "\n\t<-----Adding Tasks------>" << endl;
 
       AddingTasks(Tasks, Max_TasksSize, TotalTasks);
 
@@ -123,7 +127,7 @@ int main() {
         AddingTasks(Tasks, Max_TasksSize, TotalTasks);
 
       } else {
-        cout << "\n<----Tasks------>" << endl;
+        cout << "\n\t<----Tasks------>" << endl;
         DisplayTasks(Tasks, TotalTasks);
       }
 
@@ -134,7 +138,7 @@ int main() {
       break;
 
     case 5:
-      cout << "\nExiting....." << endl;
+      cout << "\n\tExiting....." << endl;
       break;
     }
   }
