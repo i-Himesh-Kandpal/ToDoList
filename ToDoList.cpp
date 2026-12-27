@@ -1,5 +1,5 @@
-#include "string.h"
 #include <iostream>
+#include "string.h"
 
 using namespace std;
 
@@ -11,7 +11,7 @@ int Menu(int &choice) {
   cout << "2. " << "Mark Completed Tasks\n";
   cout << "3. " << "Display Tasks\n";
   cout << "4. " << "Delete Tasks\n";
-  cout << "5. " << "EXIT\n";
+  cout << "5. " << "EXIT \n";
 
   cout << "\nEnter choice : ";
   cin >> choice;
@@ -42,22 +42,38 @@ void Marking_CompletedTasks(string Tasks[], int &TotalTasks) {
     cout << "Write Something First ! buddy" << endl;
   } else {
 
+    string Mark_of_Completion = "(Completed) => ";
     int Mark_Complete = 1;
-    int CompletedTasks;
 
-    while (Mark_Complete != 0) {
-      cout << "Enter Which Tasks are Completed : ";
-      cin >> Mark_Complete;
+    // Handles markings
+       while(Mark_Complete != 0){
 
+      cout << "Enter Which Tasks are Completed (0 for EXIT): ";
+      cin>>Mark_Complete;
       cin.ignore();
 
-      if (Mark_Complete < 1 || Mark_Complete > TotalTasks) {
+      if(Mark_Complete == 0){
+          break;
+      }
+
+      //checks Markings are reasonable tasks
+      if (Mark_Complete < 0 || Mark_Complete > TotalTasks) {
+
+        cout << "Nothing Here ! Try again" << endl;
+      }
+
+      if (Tasks[Mark_Complete - 1].find(Mark_of_Completion) == 0) {
+
+        cout << "Already Completed" << endl;
+
       } else {
-        Tasks[Mark_Complete - 1].insert(0, "(Completed) => ");
+     Tasks[Mark_Complete - 1].insert(0, Mark_of_Completion);
+
       }
     }
   }
 }
+
 
 void DisplayTasks(string Tasks[], int &TotalTasks) {
 
