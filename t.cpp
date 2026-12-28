@@ -13,14 +13,17 @@ int main(){
 
 string fruits[] = {"APPLE","BANANA","PEACH","MANGO"};
 string AppleColour = "(RED) => ";
+int Delete = 0;
 
- fruits[0].insert(0,AppleColour);
+ for(int i = 0; i<4-1;i++){
+     fruits[Delete+i] = fruits[i+1];
+ }
 
-if(fruits[0].find(AppleColour) == 0){
-    cout<<"Already done"<<endl;
-}else{
-cout<<"\n"<<fruits[0]<<endl;
-Adding_color(fruits);
-}
+ for(int i = 0; i < 4; i++){
+     if(fruits[i] == fruits[i+1]){
+         fruits[i] = " ";
+     }
+     cout<<i+1<<"."<<fruits[i]<<" ";
+ }
 
 }

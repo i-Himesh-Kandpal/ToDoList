@@ -82,12 +82,17 @@ void DisplayTasks(string Tasks[], int &TotalTasks) {
 
 void DeleteTasks(string Tasks[], int &TotalTasks) {
 
+<<<<<<< HEAD
   int choice ;
+=======
+  int choice;
+>>>>>>> main
 
   while (true) {
     cout << "Enter Tasks to remove (Enter 0 for Exit): ";
     cin >> choice;
 
+<<<<<<< HEAD
     //Handles Choices
     if (choice > TotalTasks || choice < 0) {
       cout << "\n\t---> Nothing Here ! Try Again <---";
@@ -97,6 +102,17 @@ void DeleteTasks(string Tasks[], int &TotalTasks) {
     }
 
     int target = choice ;
+=======
+    // Handles Choices
+    if (choice > TotalTasks || choice < 0) {
+      cout << "\n\t---> Nothing Here ! Try Again <---";
+      return;
+    } else if (choice == 0) {
+      return;
+    }
+
+    int target = choice;
+>>>>>>> main
 
     // Handles Deletion with index (idx)
     //  Target - 1 to get idx
@@ -134,13 +150,20 @@ int main() {
     case 1:
       // Input Tasks
       cout << "\n<----- Adding Tasks ------>" << endl;
+<<<<<<< HEAD
 
+=======
+>>>>>>> main
       AddingTasks(Tasks, Max_TasksSize, TotalTasks);
 
       break;
 
     case 2:
+<<<<<<< HEAD
       //  Mark_Complete Completed Tasks
+=======
+      //  Mark Completed Tasks
+>>>>>>> main
       cout << "\n\t<----- Tasks ----->" << endl;
       DisplayTasks(Tasks, TotalTasks);
 
@@ -150,7 +173,6 @@ int main() {
       break;
 
     case 3:
-
       // Display list
       if (TotalTasks == 0) {
 
@@ -165,6 +187,10 @@ int main() {
       break;
 
     case 4:
+<<<<<<< HEAD
+=======
+      // Delete Tasks
+>>>>>>> main
       cout << "\n\t<----- Tasks ----->" << endl;
       DisplayTasks(Tasks, TotalTasks);
 
