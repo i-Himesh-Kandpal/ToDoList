@@ -3,6 +3,8 @@
 
 using namespace std;
 
+const int Max_TasksSize = 101;
+
 int Menu(int &choice) {
 
   cout << "\n\t<-----Menu----->" << endl;
@@ -12,7 +14,6 @@ int Menu(int &choice) {
   cout << "3. " << "Display Tasks\n";
   cout << "4. " << "Delete Tasks\n";
   cout << "5. " << "EXIT \n";
-
   cout << "\nEnter choice : ";
   cin >> choice;
 
@@ -22,6 +23,16 @@ int Menu(int &choice) {
 }
 
 void AddingTasks(string Tasks[], const int &Max_TasksSize, int &TotalTasks) {
+
+  if (TotalTasks > 0) {
+    cout << "\n\t <----- Previous Tasks ----->" << endl;
+    for (int idx = 0; idx < TotalTasks; idx++) {
+      cout << idx + 1 << ". " << Tasks[idx] << endl;
+    }
+    // cout<<"\n\t <----- New Tasks ----->"<<endl;
+  }
+
+  cout << "\n\t<----- Adding New Tasks ------>" << endl;
 
   while (TotalTasks < Max_TasksSize) {
 
@@ -36,73 +47,72 @@ void AddingTasks(string Tasks[], const int &Max_TasksSize, int &TotalTasks) {
   }
 }
 
-void Marking_CompletedTasks(string Tasks[], int &TotalTasks) {
-
-  if (TotalTasks == 0) {
-    cout << "Write Something First ! buddy" << endl;
-  } else {
-
-    string Mark_of_Completion = "(Completed) => ";
-    int Mark_Complete = 1;
-
-    // Handles markings
-    while (Mark_Complete != 0) {
-
-      cout << "Enter Which Tasks are Completed (0 for EXIT): ";
-      cin >> Mark_Complete;
-      cin.ignore();
-
-      if (Mark_Complete == 0) {
-        break;
-      }
-
-      // checks Markings are reasonable tasks
-      if (Mark_Complete < 0 || Mark_Complete > TotalTasks) {
-
-        cout << "Nothing Here ! Try again" << endl;
-      }
-
-      if (Tasks[Mark_Complete - 1].find(Mark_of_Completion) == 0) {
-
-        cout << "Already Completed" << endl;
-
-      } else {
-        Tasks[Mark_Complete - 1].insert(0, Mark_of_Completion);
-      }
-    }
-  }
-}
-
 void DisplayTasks(string Tasks[], int &TotalTasks) {
 
+  if (TotalTasks == 0) {
+    cout << "Write something First ⬇" << endl;
+    AddingTasks(Tasks, Max_TasksSize, TotalTasks);
+  }
+
+  cout << "\n\t<---- Tasks ------>" << endl;
   for (int i = 0; i < TotalTasks; i++) {
     cout << i + 1 << ". " << Tasks[i] << endl;
   }
 }
 
+void Marking_CompletedTasks(string Tasks[], int &TotalTasks) {
+
+  if (TotalTasks == 0) {
+    cout << "Write Something First ! buddy" << endl;
+  }
+
+  //Display Previous Tasks
+  cout << "\n\t<----- Tasks ----->" << endl;
+  DisplayTasks(Tasks, TotalTasks);
+
+  string Mark_of_Completion = "(Completed) => ";
+  int Mark_Complete = 1;
+
+  // Handles markings
+  cout << "\n\t <----- Select Completed Tasks ----->" << endl;
+  while (Mark_Complete != 0) {
+
+    cout << "Enter Which Tasks are Completed (0 for EXIT): ";
+    cin >> Mark_Complete;
+    cin.ignore();
+
+    if (Mark_Complete == 0) {
+      break;
+    }
+
+    // checks Markings are reasonable tasks
+    if (Mark_Complete < 0 || Mark_Complete > TotalTasks) {
+
+      cout << "Nothing Here ! Try again" << endl;
+    }
+
+    if (Tasks[Mark_Complete - 1].find(Mark_of_Completion) == 0) {
+
+      cout << "Already Completed" << endl;
+
+    } else {
+      Tasks[Mark_Complete - 1].insert(0, Mark_of_Completion);
+    }
+  }
+}
+
 void DeleteTasks(string Tasks[], int &TotalTasks) {
 
-<<<<<<< HEAD
-  int choice ;
-=======
-  int choice;
->>>>>>> main
+  cout << "\n\t<----- Tasks ----->" << endl;
+  DisplayTasks(Tasks, TotalTasks);
 
+  int choice;
+
+  cout << "\n\t <----- Select Tasks To Delete ----->" << endl;
   while (true) {
     cout << "Enter Tasks to remove (Enter 0 for Exit): ";
     cin >> choice;
 
-<<<<<<< HEAD
-    //Handles Choices
-    if (choice > TotalTasks || choice < 0) {
-      cout << "\n\t---> Nothing Here ! Try Again <---";
-      return;
-    }else if(choice == 0){
-        return;
-    }
-
-    int target = choice ;
-=======
     // Handles Choices
     if (choice > TotalTasks || choice < 0) {
       cout << "\n\t---> Nothing Here ! Try Again <---";
@@ -112,7 +122,6 @@ void DeleteTasks(string Tasks[], int &TotalTasks) {
     }
 
     int target = choice;
->>>>>>> main
 
     // Handles Deletion with index (idx)
     //  Target - 1 to get idx
@@ -134,7 +143,7 @@ void DeleteTasks(string Tasks[], int &TotalTasks) {
 int main() {
 
   // ToDoList
-  const int Max_TasksSize = 101;
+
   string Tasks[Max_TasksSize];
 
   int choice = 1;
@@ -147,54 +156,22 @@ int main() {
 
     switch (choice) {
 
-    case 1:
-      // Input Tasks
-      cout << "\n<----- Adding Tasks ------>" << endl;
-<<<<<<< HEAD
-
-=======
->>>>>>> main
+    case 1: // Input Tasks
       AddingTasks(Tasks, Max_TasksSize, TotalTasks);
 
       break;
 
-    case 2:
-<<<<<<< HEAD
-      //  Mark_Complete Completed Tasks
-=======
-      //  Mark Completed Tasks
->>>>>>> main
-      cout << "\n\t<----- Tasks ----->" << endl;
-      DisplayTasks(Tasks, TotalTasks);
-
-      cout << "\n\t <----- Select Completed Tasks ----->" << endl;
+    case 2: // Mark Completed Tasks
       Marking_CompletedTasks(Tasks, TotalTasks);
 
       break;
 
-    case 3:
-      // Display list
-      if (TotalTasks == 0) {
-
-        cout << "Write something First ⬇" << endl;
-        AddingTasks(Tasks, Max_TasksSize, TotalTasks);
-
-      } else {
-        cout << "\n\t<---- Tasks ------>" << endl;
-        DisplayTasks(Tasks, TotalTasks);
-      }
+    case 3: // Display list
+      DisplayTasks(Tasks, TotalTasks);
 
       break;
 
-    case 4:
-<<<<<<< HEAD
-=======
-      // Delete Tasks
->>>>>>> main
-      cout << "\n\t<----- Tasks ----->" << endl;
-      DisplayTasks(Tasks, TotalTasks);
-
-      cout << "\n\t <----- Select Tasks To Delete ----->" << endl;
+    case 4: // Delete Tasks
       DeleteTasks(Tasks, TotalTasks);
       break;
 
